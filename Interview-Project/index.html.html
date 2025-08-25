@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyekto: Pag-aaral sa Kultura at Wika ng Komunidad</title>
+
+  <!-- Vintage Literature Theme -->
+  <style>
+    /* Vintage Literature Theme */
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: #f5f0e6; /* Warm parchment */
+      color: #4b3c2a; /* Dark brown text */
+      line-height: 1.8;
+      margin: 0;
+      padding: 0;
+      background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      background-attachment: fixed;
+    }
+
+    header {
+      background-color: #8b5a2b; /* Rich brown */
+      color: #f8f0e0;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-bottom: 6px double #d9cbb4;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+      font-weight: normal;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      font-style: italic;
+    }
+
+    header p {
+      margin: 0.8rem 0 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #fdf9f0;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+      border: 1px solid #d9cbb4;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(rgba(255,255,255,0) 98%, rgba(210,180,140,0.1));
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h2 {
+      color: #7a4e28;
+      border-left: 6px solid #c8a47a;
+      padding-left: 16px;
+      margin-top: 2rem;
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    p {
+      text-align: justify;
+      margin: 0.8rem 0;
+    }
+
+    ul {
+      margin: 1rem 0;
+      padding-left: 1.8rem;
+      list-style: none;
+    }
+
+    ul li::before {
+      content: "• ";
+      color: #8b5a2b;
+      font-weight: bold;
+    }
+
+    .interviewee {
+      display: flex;
+      margin: 1.5rem 0;
+      gap: 1.2rem;
+      align-items: center;
+      border-bottom: 1px dashed #c8a47a;
+      padding-bottom: 1rem;
+    }
+
+    .interviewee img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #c8a47a;
+      object-fit: cover;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .transcript {
+      background-color: #f0e8d5;
+      padding: 1.2rem;
+      border: 1px solid #d9cbb4;
+      border-radius: 10px;
+      margin: 1rem 0;
+      font-style: italic;
+      color: #5a4a3a;
+    }
+
+    .transcript p {
+      margin: 0.6rem 0;
+    }
+
+    .image-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .image-gallery img {
+      width: 180px;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #c8a47a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: #7a4e28;
+      font-size: 0.9rem;
+      font-style: italic;
+      padding: 1rem 0;
+      border-top: 1px solid #d9cbb4;
+    }
+
+    button {
+      background-color: #8b5a2b;
+      color: #f8f0e0;
+      border: 2px solid #c8a47a;
+      padding: 10px 20px;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background-color: #7a4e28;
+      transform: translateY(-2px);
+    }
+
+    .highlight-blue {
+      background-color: #e6e0d0;
+      color: #4b3c2a;
+      padding: 12px;
+      border-left: 4px solid #8b5a2b;
+      font-style: italic;
+      line-height: 1.6;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .highlight-red {
+      background-color: #f0e0c0;
+      color: #5a3a1a;
+      padding: 6px 10px;
+      font-weight: bold;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 10px 0 5px;
+      font-style: normal;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Proyekto: Pag-aaral sa Kultura at Wika ng Komunidad</h1>
+    <p>Pagpapakilala sa Komunidad ng Paaralan</p>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. Panimula / Tungkol sa Proyekto -->
+    <section>
+      <h2>1. Panimula / Tungkol sa Proyekto</h2>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start;">
+
+        <!-- COLUMN 1: Text Content -->
+        <div style="flex: 1; min-width: 300px;">
+          <div class="highlight-blue">
+            Ang layunin ng pakikipagpanayam tungkol sa wika ay upang malaman ang mga saloobin, karanasan, at perspektibo ng mga mag-aaral at kawani sa paaralan tungkol sa pagpapahalaga ng ating wika. Nilalayon din nitong malaman kung paano nila ginagamit ang wika sa iba't ibang sitwasyon at kung ano ang kanilang mga suhestiyon upang mapabuti ang komunikasyon at pag-unawa sa wika sa paaralan.
+          </div>
+
+          <strong class="highlight-red">Pagpili ng Paaralan bilang Komunidad:</strong>
+          <p>
+            Ang paaralan ay piniling komunidad dahil ito ay isang lugar kung saan ang wika ay may mahalagang papel sa pagtuturo, pag-aaral, at komunikasyon. Sa paaralan, ang mga mag-aaral at guro ay nakikipag-ugnayan sa isa't isa gamit ang wika, at dito rin nila natutunan ang mga kasanayan sa wika.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Mga Tagapanayam -->
+    <section>
+      <h2>2. Mga Tagapanayam (Interviewees)</h2>
+      <div class="interviewee">
+        <img src="image/Interview 10.jpg" alt="Jacob" />
+        <div>
+          <strong>Si Jacob Hervilla</strong><br>
+           25 taong gulang<br>
+          Nagtatrabaho bilang Safety Officer 
+        </div>
+      </div>
+      <div class="interviewee">
+        <img src="image/Interview 9.jpg" alt="C-Jay" />
+        <div>
+          <strong>Si C-Jay Parreño</strong><br>
+          18 taong gulang<br>
+          Estudyante sa Wester Institute of Technology, BSCE<br>
+        </div>
+      </div>
+      <div class="interviewee">
+        <img src="image/Interview 8.jpg" alt="Carl" />
+        <div>
+          <strong>Si Carl John Bucalan</strong><br>
+          21 Taong gulang<br>
+          Estudyante sa Wester Institute of Technology, BSIT<br>
+        </div>
+      </div>
+      <div class="interviewee">
+        <img src="image/Inetreview 7.jpg" alt="Earl" />
+        <div>
+          <strong>Si Earl Anthony Ojacastro</strong><br>
+          22 Taong gulang<br>
+          Estudyante sa Wester Institute of Technology, BSMARINE<br>
+        </div>
+      </div>
+      <div class="interviewee">
+        <img src="image/interview 6.jpg" alt="Rhyzel" />
+        <div>
+          <strong>Si Rhyzel</strong><br>
+          19 Taong gulang<br>
+          Estudyante sa Wester Institute of Technology <br>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Transkripsyon -->
+    <section>
+      <h2>3. Transkripsyon / Nilalaman ng Panayam</h2>
+
+      <p><strong>Tanong 1:</strong> Paano mo maipapakita ang pagpapahalaga sa ating wika sa pang-araw-araw na buhay?</p>
+      <div class="transcript">
+        <p><strong>Jacob:</strong> Maipapakita natin ang pagpapahalaga sa ating wika sa pamamagitan ng paggalang at paggamit nito araw-araw.</p>
+        <p><strong>C-Jay:</strong> Bilang isang pilipino mas importanteng pangalagaan ang ating wika dahil parti din ito ng ating kultura at bilang isang pilipino ipinagmamalaki ko ang ating linguwahe/wika.</p>
+        <p><strong>Carl:</strong> Ang paggamit ng wikang Filipino sa edukasyon at pamahalaan ay mahalaga dahil ito ay nakatutulong sa pakikipag-ugnayan ng mga mamamayan, like pareho sa mga nasa probinsya kag rural areas na mas ginagamit ang pambansang wika.</p>
+        <p><strong>Earl:</strong> "Be youself lang, Be pinoy lang". Huwag abalahin ang sarili na isipin ang komento ng iba.</p>
+        <p><strong>Rhyzel:</strong> Sa tingin ko, maipapakita ko ang pagpapahalaga sa ating wika sa pang-araw-araw na buhay sa pamamagitan ng pagpapalaganap ng wikang Filipino sa mga social media at iba pang online platform.</p>
+      </div>
+
+      <p><strong>Tanong 2:</strong> Bakit mahalaga ang paggamit ng wikang Filipino sa iba't ibang larangan tulad ng edukasyon at pamahalaan?</p>
+      <div class="transcript">
+        <p><strong>Jacob:</strong> Mahihikayat natin sila sa pagbibigay aral at pag-papaliwanag gid sa ila kung ngaa need ta na ang amo na nga wika kay para mabal-an man nila ngaa gamiton ta gid na sa ating bansa.</p>
+        <p><strong>C-Jay:</strong> Bilang isang mamamayan, mahalaga ang wika dahil dito tayo nagkakaroon ng identity</p>
+        <p><strong>Carl:</strong> Mahalaga ang paggamit ng wikang Filipino sa iba't ibang larangan tulad ng edukasyon at pamahalaan dahil ito ang nagpapahayag ng ating identidad bilang Pilipino!</p>
+        <p><strong>Earl:</strong> Ang paggamit ng wikang Filipino sa edukasyon at pamahalaan ay mahalaga dahil ito ay nakatutulong sa pakikipag-ugnayan ng mga mamamayan, like pareho sa mga nasa probinsya kag rural areas na mas ginagamit ang pambansang wika.</p>
+        <p><strong>Rhyzel:</strong> Para sa akin mahalaga uto upang masmapadali ang komunikasyon at ito din ang nag-uugnay sa mga tao sa pang-araw-araw na pamumuhay</p>
+      </div>
+
+      <p><strong>Tanong 3:</strong> Sa paanong paraan makakatulong ang social media sa pagpapalaganap at pagpapahalaga ng ating wika?</p>
+      <div class="transcript">
+        <p><strong>Jacob:</strong> Makatulong ang social media sa pagpapalaganap at pagpapahalaga ng wika sa pag post gamit man ang wika naton kag iwasan ang paggamit ka English.</p>
+        <p><strong>C-Jay:</strong> Para sa akin marami tayong paggagamitan ng ating wika lalo na sa pagpapakalat ng impormasyon, mapa balita man o isyu tungkol sa ating bansa at intertainment</p>
+        <p><strong>Carl:</strong> Sa aking opinyon, ang paggamit ng mga banyagang salita sa ating pananalita ay maaaring makatulong sa pagpapadali ng komunikasyon sa mga pandaigdigang konteksto, ngunit mahalaga rin na panatilihin natin ang pagpapahalaga sa ating sariling wika at gamitin ito sa mga pagkakataong nararapat. Ang balanseng paggamit ng mga banyagang salita at wikang Filipino ay makakatulong sa pagpapayaman ng ating pananalita.</p>
+        <p><strong>Earl:</strong> Makakatulong ang social media sa pagpapalaganap at pagpapahalaga ng ating wika sa pamamagitan ng paglikha ng mga post, video, at iba pang nilalaman na gumagamit ng wikang Filipino. Ito ay magbibigay ng pagkakataon sa mga tao na mas makakilala at makagamit ng ating wika sa digital na mundo.</p>
+        <p><strong>Rhyzel:</strong> Sa aking nalalaman ay ang social media ay parang makabagong era kung saan buhay na naipapakita ang ating wika; hindi lang sa seryoso na paraan kundi pati sa kakaibang paraan tulad ng memes, kanta, o ka ' yat sa tula. Dito, nagiging tanyag at uso ang sariling wika, kaya maraming kababayan ang nahihikayat gamitin at pahalagahan ito.</p>
+      </div>
+
+      <p><strong>Tanong 4:</strong> Ano ang iyong opinyon tungkol sa paggamit ng mga banyagang salita sa ating pananalita?</p>
+      <div class="transcript">
+        <p><strong>Jacob:</strong> My opinyon is hindi gid tani recommended, pero hindi naman naton maiwasan kay kang gamay pa lang kita ga gamit na ta mix language.</p>
+        <p><strong>C-Jay:</strong> Sa tingin ko, ang labis na paggamit ng mga banyagang salita ay maaaring magdulot ng pagkawala ng identidad ng ating wika at kultura.</p>
+        <p><strong>Carl:</strong> Ang aking masasabi ay okay lang dahil sa ngayong panahon marami nang mga banyaga at turista ang bumibisita sa ating bansa kaya hindi natin iyon maiiwasan at dagdag pa dito advantage natin ang pagkakaroon ng higit sa isang wikang sinasalita upang munawaan at makabahagi tayo ng impormasyon.</p>
+        <p><strong>Earl:</strong> Sa tingin ko, ang paggamit ng mga banyagang salita ay may limitasyon. Dapat nating gamitin ito sa tama at siguraduhin na ang mga tao ay nakakaintindi ng mga salitang ginagamit natin.</p>
+        <p><strong>Rhyzel:</strong> Sa palagay ko, ang paggamit ng mga banyagang salita ay nakakatulong sa pagpapalawak ng ating bokabularyo at pagpapabuti ng ating komunikasyon.</p>
+      </div>
+
+      <p><strong>Tanong 5:</strong> Paano natin mahihikayat ang mga kabataan na mas pahalagahan at gamitin ang wikang Filipino?</p>
+      <div class="transcript">
+        <p><strong>Jacob:</strong> Mahihikayat ko ang mga kabataan na gamitin ang wika gamit ang poster sa paraang ito maaakit sila at magkaroon ng ideya kung bakit kailangan nating gamitin at i preserba itong ating wika.</p>
+        <p><strong>C-Jay:</strong> Ang aking masasabi kung ikaw man ay isang mag-aaral/estudyante kailangan mo munang matutunan ang wika na dapat mong pag-aralan/matutunan dahil hindi naman tayo ipinanganak na nakakapagsalita kaagad, halimbawa na lamang dito sa pilipinas ang unang tagapagturo natin ay ang ating magulang at ang unang salita na ating naibibigkas ay mama at papa, kung ano ang unang wika na ating natutunan/kinagisnan ay dapat nating itong pahalagahan.</p>
+        <p><strong>Carl:</strong> Sa pamamagitan ng pagtuturo ng sariling wika naipapakita natin ang kahalagahan ng paggamit nito.</p>
+        <p><strong>Earl:</strong> Sa aking opinyon, mahalaga na gamitin palagi ang Filipino sa paaralan at komunidad. Sa ganitong paraan, mas nasasanay ang kabataan at mas marami pa silang matuklasan na mga lumang wika.</p>
+        <p><strong>Rhyzel:</strong> Para sa akin, mahalagang pagsabihan ang mga kabataan na ang wikang Filipino ay bahagi ng ating kilanlan. Kapag naintindihan nila ito, mas madali nilang matutunang pahalagahan at gamitin ang ating wika.</p>
+      </div>
+    </section>
+
+    <!-- 4. Aspektong Kultural o Linguwistiko -->
+    <section>
+      <h2>4. Aspektong Kultural o Linguwistiko na Natuklasan</h2>
+      <ul>
+        <li>Pagpapahalaga sa Wikang Filipino bilang Identidad.</li>
+        <li>Pagkakaiba-iba ng Rehiyonal na Wika.</li>
+        <li>Pagpapalaganap ng Wika sa Social Media.</li>
+        <li>Pagpapahalaga sa Tradisyonal na Wika.</li>
+        <li>Pagkakakilanlan bilang Pilipino.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Larawan at Dokumentasyon -->
+    <section>
+      <h2>5. Larawan at Dokumentasyon</h2>
+      <p>Mga larawan at video na nagdokumento sa proseso ng panayam at kultura ng komunidad.</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; margin-top: 20px;">
+
+        <!-- Left: 5 Images (Vertical) -->
+        <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <img src="image/Interview 5.jpg" alt="Larawan 1" style="width: 200px; height: 150px; object-fit: cover; border-radius: 8px;">
+          <img src="image/Interview 3.jpg" alt="Larawan 2" style="width: 200px; height: 150px; object-fit: cover; border-radius: 8px;">
+          <img src="image/Interview 2.jpg" alt="Larawan 3" style="width: 200px; height: 150px; object-fit: cover; border-radius: 8px;">
+          <img src="image/Interview 1.jpg" alt="Larawan 4" style="width: 200px; height: 150px; object-fit: cover; border-radius: 8px;">
+          <img src="image/Interview 4.jpg" alt="Larawan 5" style="width: 200px; height: 150px; object-fit: cover; border-radius: 8px;">
+        </div>
+
+        <!-- Right: Two Videos -->
+        <div style="flex: 2; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+
+          <!-- Video 1 -->
+          <div class="video-item">
+            <div id="videoThumbnail1" style="
+              width: 480px; 
+              height: 270px; 
+              background: url('thumbnail/vid1-thumb.jpg.jpg') no-repeat center;
+              background-size: cover; 
+              border-radius: 12px; 
+              position: relative; 
+              cursor: pointer; 
+              box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            ">
+              <div style="
+                position: absolute; 
+                top: 0; left: 0; 
+                width: 100%; height: 100%; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+                background: rgba(0,0,0,0.5); 
+                border-radius: 12px; 
+                font-size: 2.5rem; 
+                color: white;
+              ">▶</div>
+            </div>
+
+            <video id="video1" width="480" height="270" style="border-radius: 12px; display: none;">
+              <source src="videos/vid1.mp4" type="video/mp4">
+              Hindi suportado ng browser ang video.
+            </video>
+
+            <button id="playButton1" style="margin-top: 10px;">▶️ Panoorin ang Panayam 1</button>
+          </div>
+
+          <!-- Video 2 -->
+          <div class="video-item">
+            <div id="videoThumbnail2" style="
+              width: 480px; 
+              height: 270px; 
+              background: url('thumbnail/vid2-thumb.jpeg.jpg') no-repeat center;
+              background-size: cover; 
+              border-radius: 12px; 
+              position: relative; 
+              cursor: pointer; 
+              box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            ">
+              <div style="
+                position: absolute; 
+                top: 0; left: 0; 
+                width: 100%; height: 100%; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+                background: rgba(0,0,0,0.5); 
+                border-radius: 12px; 
+                font-size: 2.5rem; 
+                color: white;
+              ">▶</div>
+            </div>
+
+            <video id="video2" width="480" height="270" style="border-radius: 12px; display: none;">
+              <source src="videos/vid2.mp4" type="video/mp4">
+              Hindi suportado ng browser ang video.
+            </video>
+
+            <button id="playButton2" style="margin-top: 10px;">▶️ Panoorin ang Panayam 2</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ✅ VIDEO SCRIPT (Fixed: Was missing!) -->
+      <script>
+        // Video 1
+        const video1 = document.getElementById('video1');
+        const playBtn1 = document.getElementById('playButton1');
+        const thumb1 = document.getElementById('videoThumbnail1');
+
+        playBtn1.onclick = function () {
+          video1.style.display = 'block';
+          thumb1.style.display = 'none';
+          playBtn1.style.display = 'none';
+          video1.play();
+        };
+
+        thumb1.onclick = function () {
+          video1.style.display = 'block';
+          thumb1.style.display = 'none';
+          playBtn1.style.display = 'none';
+          video1.play();
+        };
+
+        // Video 2
+        const video2 = document.getElementById('video2');
+        const playBtn2 = document.getElementById('playButton2');
+        const thumb2 = document.getElementById('videoThumbnail2');
+
+        playBtn2.onclick = function () {
+          video2.style.display = 'block';
+          thumb2.style.display = 'none';
+          playBtn2.style.display = 'none';
+          video2.play();
+        };
+
+        thumb2.onclick = function () {
+          video2.style.display = 'block';
+          thumb2.style.display = 'none';
+          playBtn2.style.display = 'none';
+          video2.play();
+        };
+      </script>
+    </section>
+
+    <!-- 6. Pagsusuri / Repleksyon -->
+    <section>
+      <h2>6. Pagsusuri / Repleksyon ng Mag-aaral</h2>
+      <ul>
+        <li>Ano ang natutunan sa panayam? — Bilang isang grupo natutunan naming mas pahalagahan ang sariling wika at mas lalong ingatan ito dahil bukod sa parti ito ng ating kultura ito rin ang isa sa mga dahilan kung bakit tayong mga Pilipino ay nagu-unawaan at nagkakaintindihan.Bawat bansa may sariling dayalektong ginagamit dahil dito nakikilala natin ang isat-isa.Mula pagkabata ay tinuturu-an na tayong umunawa at makapagsalita ng wika katulad ng tagalog at marami pang iba</li>
+      </ul>
+    </section>
+
+    <!-- 7. Konklusyon at Rekomendasyon -->
+    <section>
+      <h2>7. Konklusyon at Rekomendasyon</h2>
+      <ul>
+        <li>Buod ng mga natuklasan: Bilang isang grupo at bilang isang pilipino, napagtanto namin ang lalim ng kahalagahan ng ating wika. Hindi lamang ito simbolo ng ating kultura, kundi isa ring mahalagang instrumento upang tayo'y magkaunawaan at magkabuklod bilang isang bansa. Bawat rehiyon ay may sariling diyalekto na nagpapayaman sa ating pagkakakilanlan, at sa pamamagitan ng mga ito, nakikilala natin ang bawat isa sa mas malalim na antas.
+ Mula sa ating pagkabata, tinuruan tayo ng wikang Filipino, kasama na ang iba't ibang wika ng ating bansa. Ito'y nagbibigay sa atin ng kakayahang makipag-ugnayan, magbahagi ng mga ideya, at ipahayag ang ating mga saloobin. Sa pamamagitan ng wika, naipapasa natin ang ating mga kwento, tradisyon, at mga pangarap sa mga susunod na henerasyon. 
+Kaya't tungkulin nating pangalagaan, pagyamanin, at ipagmalaki ang ating wika, upang ito ay manatiling buhay at makulay sa puso't isipan ng bawat Pilipino.</li>
+        
+            <li>Mga suhestiyon:
+          <ul>
+            <li>- Magkaroon ng mga aktibidad na may patungkol sa sabayang pagbigkas, pagsulat ng sanaysay, at paggawa ng poster tungkol sa bansa at wika</li>
+            <li>- Pagsuporta sa Lokal na Panitikan at Sining</li>
+            <li>- Pag gamit ng Wikang Filipino kapag nakikipag-usap</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8. Mga Miyembro ng Pangkat 2 -->
+    <section>
+      <h2>8. Mga Miyembro ng Pangkat 2</h2>
+      <ul>
+       <li>ASHLEY MARIE BUCOG</li>
+        <li>AYZHA NICOLE BORDA</li>
+        <li>KLARISSE DECRITO</li>
+        <li>KIRK JUSTIN BETITA</li>
+        <li>JURIX CELESTIAL</li>
+        <li>JOSHUA ISAAC CONEJAR</li>
+        <li>DON EDWARD CARUMBA</li>
+        <li>LARSEN CABALLES</li> 
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2025 - Proyekto sa Kultura at Wika | 11-Ingenuity: Pangkat 2
+  </footer>
+
+</body>
+</html>
